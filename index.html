@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Putri Yolanda Sapitri 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #050a15; /* Midnight Blue */
+      font-family: 'Lato', sans-serif;
+      color: #e2edff; /* Ice Blue / Soft White */
+      overflow-x: hidden;
+    }
+
+    /* ── Halaman Pembuka (Splash Overlay) ── */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: #050a15;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+      padding: 2rem;
+      text-align: center;
+    }
+    #overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .overlay-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .overlay-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #8bb0ff;
+    }
+    .overlay-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      color: #fceabb;
+      text-shadow: 0 0 30px rgba(252,234,187,0.25);
+      line-height: 1.3;
+    }
+    #openBtn {
+      padding: 0.9rem 2.2rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #fceabb, #f8d374);
+      color: #050a15;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 25px rgba(252,234,187,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 1rem;
+    }
+    #openBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 30px rgba(252,234,187,0.5);
+    }
+    #openBtn:active {
+      transform: scale(0.98);
+    }
+
+    /* ── Floating petals ── */
+    .petal {
+      position: fixed;
+      top: -60px;
+      width: 12px;
+      height: 18px;
+      border-radius: 60% 40% 60% 40%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      80%  { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* ── Page layout ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.4rem;
+    }
+
+    /* ── Hero ── */
+    .hero { text-align: center; }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #8bb0ff;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fceabb; /* Champagne Gold */
+      text-shadow: 0 0 40px rgba(252,234,187,0.3);
+      margin-bottom: 1rem;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0.5rem 0 1.2rem;
+    }
+    .ornament-line {
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #8bb0ff, transparent);
+    }
+    .ornament-gem {
+      width: 8px;
+      height: 8px;
+      background: #fceabb;
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    .hero-sub {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: #a4bede;
+      letter-spacing: 1px;
+    }
+
+    /* ── Cards shared ── */
+    .card {
+      width: 100%;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(139,176,255,0.2);
+      border-radius: 18px;
+      padding: 2rem 1.75rem;
+    }
+    .card-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8bb0ff;
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── Countdown ── */
+    .cd-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 68px;
+    }
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fceabb;
+      line-height: 1;
+      text-shadow: 0 0 24px rgba(252,234,187,0.25);
+      min-width: 68px;
+      text-align: center;
+    }
+    .cd-lbl {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #6a8ec2;
+    }
+    .cd-colon {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: #8bb0ff;
+      padding-top: 4px;
+      line-height: 1;
+    }
+
+    /* ── Birthday banner ── */
+    .bday-banner {
+      display: none;
+      text-align: center;
+    }
+    .bday-banner .big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 700;
+      color: #fceabb;
+      line-height: 1.4;
+    }
+    .bday-banner .small {
+      font-size: 0.9rem;
+      color: #a4bede;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Message ── */
+    .msg-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #e2edff;
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+    .msg-from {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8bb0ff;
+      text-align: center;
+    }
+
+    /* ── Age display ── */
+    .age-card {
+      text-align: center;
+    }
+    .age-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 5.5rem;
+      font-weight: 700;
+      color: #fceabb;
+      line-height: 1;
+      text-shadow: 0 0 48px rgba(252,234,187,0.2);
+      margin: 0.4rem 0;
+    }
+    .age-caption {
+      font-size: 0.85rem;
+      color: #a4bede;
+      letter-spacing: 1px;
+    }
+
+    /* ── Music button ── */
+    .music-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 300;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(139,176,255,0.15);
+      border: 0.5px solid rgba(139,176,255,0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fceabb;
+      font-size: 22px;
+      transition: background 0.25s, transform 0.15s;
+    }
+    .music-fab:hover { background: rgba(139,176,255,0.28); transform: scale(1.06); }
+    .music-fab:active { transform: scale(0.96); }
+    .music-fab.playing { color: #ffd700; border-color: rgba(255,215,0,0.5); }
+
+    /* ── Confetti canvas ── */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      font-size: 10px;
+      color: #4a6896;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* ── Ambient glow blobs ── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 { width: 300px; height: 300px; background: rgba(30,100,255,0.12); top: -80px; left: -80px; }
+    .blob-2 { width: 260px; height: 260px; background: rgba(100,150,255,0.1); bottom: 80px; right: -60px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 420px) {
+      .cd-num { font-size: 2.4rem; min-width: 54px; }
+      .cd-unit { min-width: 54px; }
+      .age-number { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="overlay">
+  <div class="overlay-content">
+    <p class="overlay-eyebrow">Ada pesan spesial untukmu</p>
+    <h2 class="overlay-title">Putri Yolanda Sapitri</h2>
+    <button id="openBtn">Buka Pesan ❤</button>
+  </div>
+</div>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="page">
+
+  <div class="hero">
+    <p class="eyebrow">Selamat ulang tahun</p>
+    <h1 class="hero-name">Putri Yolanda<br>Sapitri</h1>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-gem"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <p class="hero-sub">Semoga hari ini dan seterusnya selalu indah untukmu</p>
+  </div>
+
+  <div class="card age-card">
+    <p class="card-label">Genap berusia</p>
+    <p class="age-number" id="ageNum">18</p>
+    <p class="age-caption">tahun penuh cerita &amp; warna</p>
+  </div>
+
+  <div class="card" id="countdownCard">
+    <p class="card-label">Menghitung hari menuju hari spesialmu</p>
+    <div class="cd-grid">
+      <div class="cd-unit">
+        <span class="cd-num" id="cdD">--</span>
+        <span class="cd-lbl">Hari</span>
+      </div>
+      <div class="cd-colon">:</div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdH">--</span>
+        <span class="cd-lbl">Jam</span>
+      </div>
+      <div class="cd-colon">:</div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdM">--</span>
+        <span class="cd-lbl">Menit</span>
+      </div>
+      <div class="cd-colon">:</div>
+      <div class="cd-unit">
+        <span class="cd-num" id="cdS">--</span>
+        <span class="cd-lbl">Detik</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bday-banner" id="bdayBanner">
+    <p class="big">Hari ini adalah harimu, Putri! &#127882;<br>Semoga semua doamu terkabul.</p>
+    <p class="small">31 Juli &mdash; Hari yang selalu akan diingat</p>
+  </div>
+
+  <div class="card">
+    <p class="card-label">Pesan untukmu</p>
+    <p class="msg-quote">
+      &ldquo;Selamat hari lahir ya Yolaaa, Di hari yang spesial ini, selain doa-doa terbaik, Adan juga ingin mengucapkan maaf sebesar-besar untuk semua nya ya, dan atas segala salah adan yang membuat Yolaa kecewa, Semoga Yolaa selalu dikelilingi oleh kebahagiaan, kekuatan, dan cinta yang tak pernah habis. Terima kasih telah menjadi bagian terindah dalam hidup Adan yaa. Semoga di usia Yolaa yang baru ini, Yolaa terus tumbuh menjadi pribadi yang lebih kuat, lebih bahagia, dan lebih bersinar dari sebelumnya. Seiring bertambahnya usia Yolaa, doa-doa Adan untuk Yolaa juga tumbuh semakin dalam..&rdquo;
+    </p>
+    <p class="msg-from">— Dengan penuh kasih sayang (ADAN) &#10084;</p>
+  </div>
+
+  <p class="footer">31 &middot; 07 &middot; 2008</p>
+
+</div>
+
+<button class="music-fab" id="musicFab" aria-label="Putar musik">
+  &#9654;
+</button>
+<audio id="bgMusic" src="musik.mp3" loop></audio>
+
+<script>
+(function () {
+  /* ── Petals ── */
+  const petalColors = ['#ffffff','#e2edff','#caddff','#ffd700','#fceabb'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = [
+      'left:' + (Math.random() * 100) + 'vw',
+      'width:' + (8 + Math.random() * 10) + 'px',
+      'height:' + (12 + Math.random() * 14) + 'px',
+      'background:' + petalColors[Math.floor(Math.random() * petalColors.length)],
+      'animation-duration:' + (6 + Math.random() * 10) + 's',
+      'animation-delay:' + (Math.random() * 12) + 's',
+      'opacity:0'
+    ].join(';');
+    document.body.appendChild(p);
+  }
+
+  /* ── Age calc ── */
+  const bday = new Date('2008-07-31');
+  const now = new Date();
+  let age = now.getFullYear() - bday.getFullYear();
+  const mDiff = now.getMonth() - bday.getMonth();
+  if (mDiff < 0 || (mDiff === 0 && now.getDate() < bday.getDate())) age--;
+  document.getElementById('ageNum').textContent = age;
+
+  /* ── Countdown ── */
+  const currentYear = now.getFullYear();
+  let nextBday = new Date(currentYear, 6, 31); // July = 6
+  if (now >= nextBday) nextBday = new Date(currentYear + 1, 6, 31);
+
+  const countdownCard = document.getElementById('countdownCard');
+  const bdayBanner   = document.getElementById('bdayBanner');
+  const isToday = now.getFullYear() === bday.getFullYear() + age && now.getMonth() === 6 && now.getDate() === 31;
+
+  function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+
+  function tick() {
+    const diff = nextBday - new Date();
+    if (diff <= 0 || isToday) {
+      countdownCard.style.display = 'none';
+      bdayBanner.style.display    = 'block';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cdD').textContent = pad(d);
+    document.getElementById('cdH').textContent = pad(h);
+    document.getElementById('cdM').textContent = pad(m);
+    document.getElementById('cdS').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ── Confetti ── */
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx    = canvas.getContext('2d');
+  let particles = [], raf = null;
+  const COLS = ['#ffd700','#fceabb','#ffffff','#e2edff','#8bb0ff','#caddff'];
+
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  function launchConfetti(n) {
+    for (let i = 0; i < n; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -10 - Math.random() * 300,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 1.8 + Math.random() * 3,
+        size: 5 + Math.random() * 9,
+        color: COLS[Math.floor(Math.random() * COLS.length)],
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 7,
+        alpha: 1,
+        shape: Math.random() > 0.45 ? 'rect' : 'circle'
+      });
+    }
+    if (!raf) loop();
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.alpha > 0.02 && p.y < canvas.height + 50);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.rot += p.rotV;
+      if (p.y > canvas.height * 0.72) p.alpha -= 0.012;
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'rect') {
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      } else {
+        ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    });
+    raf = particles.length ? requestAnimationFrame(loop) : null;
+  }
+
+  /* ── Logika Musik & Pembuka Terintegrasi ── */
+  const fab = document.getElementById('musicFab');
+  const audio = document.getElementById('bgMusic');
+  const overlay = document.getElementById('overlay');
+  const openBtn = document.getElementById('openBtn');
+  let playing = false;
+
+  // Saat tombol "Buka Pesan" diklik
+  openBtn.addEventListener('click', () => {
+    overlay.classList.add('fade-out'); // Efek memudar halaman depan
+    
+    // Putar musik otomatis
+    playing = true;
+    audio.play().catch(e => console.log("Audio diblokir sistem browser, butuh interaksi manual."));
+    fab.innerHTML = '&#9646;&#9646;'; // Ubah tombol pojok jadi pause
+    fab.classList.add('playing');
+    
+    // Beri efek kejutan confetti pas dibuka!
+    if (isToday) {
+      launchConfetti(180);
+    } else {
+      launchConfetti(65);
+    }
+  });
+
+  // Tombol kontrol manual pojok kanan bawah (tetap berfungsi kalau mau pause/play)
+  fab.addEventListener('click', () => {
+    playing = !playing;
+    if (playing) {
+      audio.play().catch(e => console.log("Gagal memutar audio."));
+      fab.innerHTML = '&#9646;&#9646;';
+      fab.classList.add('playing');
+      launchConfetti(45);
+    } else {
+      audio.pause();
+      fab.innerHTML = '&#9654;';
+      fab.classList.remove('playing');
+    }
+  });
+})();
+</script>
+</body>
+</html>
